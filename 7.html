@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html ng-app>
+
+<head>
+    <title>Calculator</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body>
+
+<h2>Simple Calculator</h2>
+
+<div ng-init="display=''; a=0; op=''">
+
+    <input type="text" ng-model="display" readonly>
+
+    <br><br>
+
+    <button ng-click="display=display+'7'">7</button>
+    <button ng-click="display=display+'8'">8</button>
+    <button ng-click="display=display+'9'">9</button>
+    <button ng-click="op='/'; a=+display; display=''">/</button>
+
+    <br><br>
+
+    <button ng-click="display=display+'4'">4</button>
+    <button ng-click="display=display+'5'">5</button>
+    <button ng-click="display=display+'6'">6</button>
+    <button ng-click="op='*'; a=+display; display=''">*</button>
+
+    <br><br>
+
+    <button ng-click="display=display+'1'">1</button>
+    <button ng-click="display=display+'2'">2</button>
+    <button ng-click="display=display+'3'">3</button>
+    <button ng-click="op='-'; a=+display; display=''">-</button>
+
+    <br><br>
+
+    <button ng-click="display=display+'0'">0</button>
+    <button ng-click="display=display+'.'">.</button>
+    <button ng-click="display=''">C</button>
+    <button ng-click="op='+'; a=+display; display=''">+</button>
+
+    <br><br>
+
+    <button ng-click="
+        b=+display;
+        display=op=='+'?a+b:
+                op=='-'?a-b:
+                op=='*'?a*b:
+                op=='/'?(b!=0?a/b:'Error'):'Error';
+    ">=</button>
+
+</div>
+
+</body>
+</html>
