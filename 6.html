@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html ng-app>
+
+<head>
+    <title>Slide Toggle Animation</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <style>
+        .box {
+            background-color: lightblue;
+            padding: 15px;
+            margin-top: 10px;
+            overflow: hidden;
+            max-height: 0;
+            opacity: 0;
+            transition: max-height 0.5s ease,
+                        opacity 0.5s ease;
+        }
+
+        .show {
+            max-height: 150px;
+            opacity: 1;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+
+</head>
+
+<body ng-init="visible=false">
+
+    <h2>Slide Toggle Animation</h2>
+
+    <button ng-click="visible=!visible">
+        Toggle
+    </button>
+
+    <div class="box" ng-class="{show:visible}">
+
+        <h3>Welcome to AngularJS</h3>
+
+        <p>This is a CSS Slide Toggle Animation.</p>
+
+    </div>
+
+</body>
+</html>
